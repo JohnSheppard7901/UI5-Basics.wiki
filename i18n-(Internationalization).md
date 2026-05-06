@@ -39,6 +39,8 @@ error.validation.email=Ungültige E-Mail
 
 **Die Verwendung von Punkten ist eine bewährte Konvention, um Keys logisch zu strukturieren.**
 
+---
+
 ## 3. i18n mit Parametern
 ## 4. Verwendung im Controller
 
