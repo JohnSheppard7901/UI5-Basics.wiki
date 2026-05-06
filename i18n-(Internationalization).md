@@ -1,5 +1,3 @@
-# i18n in SAP UI5 (Internationalization)
-
 ## 1. Überblick
 
 i18n („internationalization“) in SAP UI5 beschreibt die Trennung von **UI-Texten und Code**, sodass Anwendungen problemlos in mehrere Sprachen übersetzt werden können, ohne den Code zu verändern.
