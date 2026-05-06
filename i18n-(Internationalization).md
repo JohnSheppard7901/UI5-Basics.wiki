@@ -4,6 +4,8 @@ i18n („internationalization“) in SAP UI5 beschreibt die Trennung von **UI-Te
 
 UI5 verwendet dafür sogenannte **Resource Bundles**, die in `.properties` Dateien gespeichert werden.
 
+i18n wird nicht im `<mvc:View>`-Tag aktiviert, sondern in `manifest.json` konfiguriert.
+
 ---
 
 ## 2. Grundprinzip
