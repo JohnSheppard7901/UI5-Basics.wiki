@@ -1,18 +1,24 @@
-Welcome to the UI5-Basics wiki!
-
-
 # Inhaltsverzeichnis
 
-# View
+**Grundkonzepte**
 
-2. [View Allgemein](view-allgemein)
-3. [View Controls & Layout](view-controls--layout)  
-4. [View Model Binding](view-model-binding)
-5. [View Expression Binding](view-expression-binding)  
-6. [View CustomData](view-customdata) 
-7. [View Fragments](view-fragments)  
+| Chapter | Topic |
+|---------|-------|
+| 1 | [i18n (Internationalization)](i18n-(Internationalization)) |
+| 2 | [Routing](Routing) |
 
-# Anderes
+---
 
-1. [Routing](routing)
-0. [i18n (Internationalization)](i18n-internationalization)  
+**Views**
+
+| Chapter | Topic |
+|---------|-------|
+| 1 | [View Allgemein](View-Allgemein) |
+| 2 | [View Controls & Layout](View-Controls-&-Layout) |
+| 3 | [View Model Binding](View-Model-Binding) |
+| 4 | [View Expression Binding](View-Expression-Binding) |
+| 5 | [View Fragments](View-Fragments) |
+| 6 | [View CustomData](View-CustomData) |
+
+
+  
