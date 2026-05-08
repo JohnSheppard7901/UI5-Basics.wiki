@@ -1,5 +1,3 @@
-# SAP UI5 Routing
-
 In einer Single Page Application (SPA) wie UI5 gibt es technisch gesehen nur eine HTML-Seite die geladen wird. Routing löst das Problem dass trotzdem verschiedene "Seiten" der App verschiedene URLs haben sollen, der Back-Button des Browsers funktioniert, und URLs direkt aufgerufen oder geteilt werden können.
 
 In UI5 definiert man Routen – also welche URL zu welcher View gehört. Wenn der User navigiert, wechselt UI5 die angezeigte View und aktualisiert die URL, ohne die Seite neu zu laden.
