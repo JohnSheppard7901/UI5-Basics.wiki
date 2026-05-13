@@ -42,7 +42,6 @@ import Dialog from "sap/m/Dialog";
 
 export default class HelpController extends Controller {
 
-
   private helpDialog?: Dialog;
 
   async onOpenDialog(): Promise {
@@ -51,7 +50,7 @@ export default class HelpController extends Controller {
         id: this.getView()?.getId(),
         name: "influenceportal.view.HelpDialog",
         controller: this
-      });
+      }) as Dialog;
       this.getView().addDependent(this.helpDialog);
     }
     this.helpDialog.open();
@@ -62,9 +61,12 @@ export default class HelpController extends Controller {
 **Was hier passiert:**
 - **`if (!this.helpDialog)`** – der Dialog wird nur beim ersten Aufruf geladen, danach wird die bereits erstellte Instanz wiederverwendet
 - **`Fragment.load`** – lädt die Fragment-Datei. `name` ist der vollständige Pfad analog zur Projektstruktur, `controller: this` gibt dem Fragment Zugriff auf den Controller damit Events wie `.onCloseDialog` funktionieren
+- **`id: this.getView()?.getId()`** – verwendet die View-ID als Präfix für alle Control-IDs im Fragment. Dadurch können Controls per `this.byId(...)` gefunden werden und es gibt keine ID-Konflikte wenn das Fragment in mehreren Views genutzt wird
+- **`as Dialog`** – `Fragment.load` gibt `UI5Element | UI5Element[]` zurück, der Cast ist nötig damit TypeScript `.open()` und `.close()` kennt
 - **`addDependent`** – verknüpft den Dialog mit der View. Dadurch wird er automatisch mitbereinigt wenn die View zerstört wird, und er übernimmt z.B. auch das Model der View
 
 ---
+
 
 ## Fragment schließen
 
