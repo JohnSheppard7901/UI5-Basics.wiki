@@ -30,18 +30,32 @@ Der Fragment-Dateiname und der Ordnerpfad bestimmen den Namen unter dem es im Co
 
 ## Fragment im Controller laden und öffnen
 
-Das Fragment wird im Controller dynamisch geladen und geöffnet. Wichtig dabei ist dass es nur **einmal geladen** und danach wiederverwendet wird:
+Das Fragment wird im Controller dynamisch geladen und geöffnet. Wichtig dabei ist dass es nur **einmal geladen** und danach wiederverwendet wird.
+
+Die Eigenschaft für den Dialog muss am Anfang der Klasse deklariert werden, da `Fragment.load` einen generischen Typ zurückgibt ist außerdem ein Cast auf den konkreten Typ notwendig:
+
 
 ```typescript
-onOpenDialog(): void {
-  if (!this.helpDialog) {
-    this.helpDialog = await Fragment.load({
-      name: "influenceportal.view.HelpDialog",
-      controller: this
-    });
-    this.getView().addDependent(this.helpDialog);
+import Controller from "sap/ui/core/mvc/Controller";
+import Fragment from "sap/ui/core/Fragment";
+import Dialog from "sap/m/Dialog";
+
+export default class HelpController extends Controller {
+
+
+  private helpDialog?: Dialog;
+
+  async onOpenDialog(): Promise {
+    if (!this.helpDialog) {
+      this.helpDialog = await Fragment.load({
+        id: this.getView()?.getId(),
+        name: "influenceportal.view.HelpDialog",
+        controller: this
+      });
+      this.getView().addDependent(this.helpDialog);
+    }
+    this.helpDialog.open();
   }
-  this.helpDialog.open();
 }
 ```
 
